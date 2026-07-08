@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Ad Builder - Week 1 Spike</title>
+    <style>
+      :root {
+        --bg: #0e0f13;
+        --panel: #171921;
+        --panel2: #1e212b;
+        --line: #2a2e3a;
+        --text: #e7e9ee;
+        --muted: #9aa0ad;
+        --accent: #5b8cff;
+        --good: #3ecf8e;
+        --bad: #ff5c6c;
+        --warn: #ffb020;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        font-size: 14px;
+      }
+      header {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      header h1 { font-size: 16px; margin: 0; }
+      header .sub { color: var(--muted); font-size: 12px; }
+      .wrap {
+        display: grid;
+        grid-template-columns: 300px 1fr 360px;
+        gap: 16px;
+        padding: 16px 24px;
+        align-items: start;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .card h2 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+      input[type="number"], select {
+        width: 100%;
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 8px;
+        font-size: 13px;
+      }
+      .drop {
+        border: 1.5px dashed var(--line);
+        border-radius: 8px;
+        padding: 22px 12px;
+        text-align: center;
+        color: var(--muted);
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .drop:hover, .drop.over { border-color: var(--accent); background: rgba(91,140,255,0.06); }
+      .drop strong { color: var(--text); }
+      button.primary {
+        width: 100%;
+        margin-top: 14px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary:disabled { opacity: 0.5; cursor: default; }
+      .adslot-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; text-align: center; }
+      .stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      #ad {
+        position: relative;
+        width: 300px;
+        height: 250px;
+        background: #111;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      }
+      #ad canvas { display: block; width: 100% !important; height: 100% !important; }
+      #ad .overlay {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        justify-content: flex-end; padding: 14px; pointer-events: none;
+      }
+      #ad .hl { color: #fff; font-size: 18px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,0.6); margin: 0 0 8px; }
+      #ad .cta { pointer-events: auto; align-self: flex-start; background: #ff3b57; color: #fff; border: none; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+      #ad .status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; text-align: center; padding: 16px; }
+      .sizetabs { display: flex; gap: 6px; }
+      .sizetabs button { flex: 1; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 6px; font-size: 11px; cursor: pointer; }
+      .sizetabs button.active { border-color: var(--accent); color: var(--text); }
+      .scorecard .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .scorecard .row:last-child { border-bottom: none; }
+      .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+      .badge.pass { background: rgba(62,207,142,0.15); color: var(--good); }
+      .badge.fail { background: rgba(255,92,108,0.15); color: var(--bad); }
+      .badge.na { background: rgba(154,160,173,0.15); color: var(--muted); }
+      .metrics { width: 100%; border-collapse: collapse; margin-top: 4px; }
+      .metrics td { padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 12px; }
+      .metrics td:first-child { color: var(--muted); }
+      .metrics td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+      .bar { height: 8px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+      .bar > span { display: block; height: 100%; background: var(--good); }
+      .bar > span.over { background: var(--bad); }
+      table.compare { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+      table.compare th, table.compare td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+      table.compare th:first-child, table.compare td:first-child { text-align: left; }
+      table.compare th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+      table.compare tr.sel td { background: rgba(91,140,255,0.08); }
+      table.compare .mini { cursor: pointer; color: var(--accent); }
+      .full { grid-column: 1 / -1; }
+      .hintline { color: var(--muted); font-size: 11px; margin-top: 8px; }
+      a.dl { color: var(--accent); text-decoration: none; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>3D Ad Builder</h1>
+      <span class="sub">Week 1 Spike - upload a GLB, get the compressed IAB ad + metrics</span>
+    </header>
+
+    <div class="wrap">
+      <!-- LEFT: input + settings -->
+      <div class="card">
+        <h2>1. Upload GLB</h2>
+        <div class="drop" id="drop">
+          <div><strong>Drop a .glb here</strong></div>
+          <div style="margin-top:6px">or click to browse</div>
+          <input type="file" id="file" accept=".glb,model/gltf-binary" hidden />
+        </div>
+
+        <h2 style="margin-top:20px">2. Compression settings</h2>
+        <label>Target triangles</label>
+        <input type="number" id="triangles" value="50000" step="5000" min="1000" />
+        <label>Max texture size (px)</label>
+        <select id="texMax">
+          <option value="256">256</option>
+          <option value="512">512</option>
+          <option value="1024" selected>1024</option>
+          <option value="2048">2048</option>
+        </select>
+        <label>Texture quality (WebP, 1-100)</label>
+        <input type="number" id="texQuality" value="80" min="1" max="100" />
+        <label>Assumed load throughput (Kbps, for 4G estimate)</label>
+        <input type="number" id="kbps" value="400" min="50" step="50" />
+
+        <button class="primary" id="go" disabled>Compress &amp; build ad</button>
+        <div class="hintline">Tip: lower triangles / texture size to hit limits on heavy models.</div>
+      </div>
+
+      <!-- MIDDLE: preview -->
+      <div class="card">
+        <h2>3. Live ad preview</h2>
+        <div class="stage">
+          <div class="sizetabs" id="sizetabs">
+            <button data-w="300" data-h="250" class="active">300x250</button>
+            <button data-w="728" data-h="90">728x90</button>
+            <button data-w="970" data-h="250">970x250</button>
+          </div>
+          <div class="adslot-label" id="slotLabel">IAB Medium Rectangle - 300 x 250</div>
+          <div id="ad">
+            <div class="status" id="status">Upload a GLB to begin</div>
+            <div class="overlay">
+              <p class="hl">Meet the product.</p>
+              <button class="cta">Shop now</button>
+            </div>
+          </div>
+          <div class="hintline">Drag to rotate. Auto-spins otherwise.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: scorecard + metrics -->
+      <div class="card">
+        <h2>4. Spike scorecard</h2>
+        <div class="scorecard" id="scorecard">
+          <div class="row"><span>GLB compressed &lt; 1 MB</span><span class="badge na" id="s1">--</span></div>
+          <div class="row"><span>Ad zip &lt; 2 MB</span><span class="badge na" id="s2">--</span></div>
+          <div class="row"><span>Renders in 300x250</span><span class="badge na" id="s3">--</span></div>
+          <div class="row"><span>Est. load &lt; 3s (4G)</span><span class="badge na" id="s4">--</span></div>
+        </div>
+
+        <h2 style="margin-top:20px">Metrics</h2>
+        <table class="metrics" id="metrics">
+          <tr><td>Source size</td><td id="mSrc">-</td></tr>
+          <tr><td>Compressed GLB</td><td id="mGlb">-</td></tr>
+          <tr><td>Reduction</td><td id="mRed">-</td></tr>
+          <tr><td>Triangles</td><td id="mTris">-</td></tr>
+          <tr><td>Ad shell (ad.js+html+draco)</td><td id="mShell">-</td></tr>
+          <tr><td>Ad zip total</td><td id="mZip">-</td></tr>
+          <tr><td>Compress time</td><td id="mCt">-</td></tr>
+          <tr><td>Browser load time</td><td id="mLt">-</td></tr>
+          <tr><td>Est. 4G transfer</td><td id="mEt">-</td></tr>
+        </table>
+        <div class="bar"><span id="zipbar" style="width:0%"></span></div>
+        <div class="hintline">Zip vs 2 MB IAB limit</div>
+        <div id="dlwrap" style="margin-top:12px"></div>
+      </div>
+
+      <!-- FULL WIDTH: comparison -->
+      <div class="card full">
+        <h2>5. Comparison (every model you try)</h2>
+        <table class="compare" id="compare">
+          <thead>
+            <tr>
+              <th>Model</th><th>Source</th><th>GLB</th><th>Zip</th>
+              <th>Tris after</th><th>GLB&lt;1MB</th><th>Zip&lt;2MB</th>
+              <th>Load ms</th><th>Est 4G</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><td colspan="10" style="color:var(--muted);text-align:center;padding:16px">No models yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="importmap">
+      { "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/addons/" } }
+    </script>
+    <script type="module" src="/builder.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "input": "assets\\source\\avocado.glb",
+    "output": "assets\\compressed\\avocado.glb",
+    "sourceBytes": 8110040,
+    "outputBytes": 59552,
+    "trianglesBefore": 682,
+    "trianglesAfter": 637,
+    "reductionPct": "99.3%"
+  },
+  {
+    "input": "assets\\source\\damaged-helmet.glb",
+    "output": "assets\\compressed\\damaged-helmet.glb",
+    "sourceBytes": 3773916,
+    "outputBytes": 451548,
+    "trianglesBefore": 15452,
+    "trianglesAfter": 12112,
+    "reductionPct": "88.0%"
+  }
+]

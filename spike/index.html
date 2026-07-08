@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Ad Unit - 300x250 Spike</title>
+    <style>
+      /* The ad lives in a fixed IAB slot. The gray frame simulates a
+         publisher page so you always judge quality at true banner size. */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #e9e9ee;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding-top: 40px;
+      }
+      .slot-label {
+        font-size: 12px;
+        color: #666;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      /* 300x250 medium rectangle - the primary Week 1 target. */
+      #ad-300x250 {
+        position: relative;
+        width: 300px;
+        height: 250px;
+        overflow: hidden;
+        background: #111;
+        border-radius: 6px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+      }
+      #ad-300x250 canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      /* CTA + text overlay: DOM, not WebGL (cheaper, crisper at small size). */
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 14px;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+      .headline {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+        margin: 0 0 8px;
+      }
+      .cta {
+        pointer-events: auto;
+        align-self: flex-start;
+        background: #ff3b57;
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .hint {
+        color: #999;
+        font-size: 11px;
+      }
+      .loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slot-label">IAB Medium Rectangle - 300 x 250</div>
+
+    <div id="ad-300x250">
+      <div class="loading" id="loading">Loading 3D ad...</div>
+      <div class="overlay">
+        <p class="headline" id="headline">Meet the product.</p>
+        <button class="cta" id="cta">Shop now</button>
+      </div>
+    </div>
+
+    <div class="hint">
+      Drag to rotate - tap CTA to test click - throttle to Slow 4G to measure load
+    </div>
+
+    <script type="module" src="./ad.js"></script>
+  </body>
+</html>

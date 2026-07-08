@@ -1,0 +1,35 @@
+{
+  "name": "ad-unit-week1-spike",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Week 1 Go/No-Go spike: compressed 3D product rendered in a 300x250 IAB banner under 2MB total payload.",
+  "scripts": {
+    "download:samples": "node scripts/download-samples.mjs",
+    "compress": "node scripts/compress-glb.mjs",
+    "compress:all": "node scripts/compress-all.mjs",
+    "build:ad": "vite build",
+    "build:zip": "node scripts/build-zip.mjs",
+    "prepare:dist": "node scripts/prepare-dist.mjs",
+    "model": "node scripts/prepare-dist.mjs",
+    "preview": "vite build && node scripts/prepare-dist.mjs",
+    "pipeline": "node scripts/run-pipeline.mjs",
+    "builder": "node scripts/builder-server.mjs",
+    "meshy": "node scripts/meshy-generate.mjs",
+    "serve": "node scripts/serve-spike.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.1.3",
+    "@gltf-transform/extensions": "^4.1.3",
+    "@gltf-transform/functions": "^4.1.3",
+    "archiver": "^7.0.1",
+    "draco3dgltf": "^1.5.7",
+    "dotenv": "^16.4.7",
+    "meshoptimizer": "^0.22.0",
+    "sharp": "^0.33.5",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

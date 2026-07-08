@@ -1,0 +1,12 @@
+node_modules/
+dist/
+output/
+.env
+*.log
+.DS_Store
+assets/compressed/**
+!assets/compressed/.gitkeep
+assets/meshy/**
+!assets/meshy/.gitkeep
+assets/uploads/**
+!assets/uploads/.gitkeep

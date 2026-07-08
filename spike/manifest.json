@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "title": "3D Ad Unit - 300x250",
+  "description": "Interactive 3D product banner (Week 1 spike).",
+  "placement": {
+    "width": 300,
+    "height": 250
+  },
+  "mraid": "3.0",
+  "adType": "html5",
+  "entry": "index.html"
+}
